@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ritornello - Instrumentos Musicais</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .hidden { display: none !important; }
+        
+        /* Estilização básica do Carrinho que não estava no style.css */
+        #carrinho-tela { background: white; padding: 2rem; border-radius: 8px; margin-top: 2rem; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .cart-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .btn-back { background: transparent; border: 1px solid #ddd; padding: 8px 12px; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+        .btn-back:hover { background: #f3f4f6; }
+        
+        .tabela-carrinho { width: 100%; border-collapse: collapse; }
+        .tabela-carrinho th { text-align: left; padding: 1rem; background-color: #f9fafb; color: #6b7280; font-weight: 600; }
+        .tabela-carrinho td { padding: 1rem; border-bottom: 1px solid #e5e7eb; vertical-align: middle; }
+        
+        .qty-group { display: flex; align-items: center; gap: 8px; }
+        .btn-qty { width: 28px; height: 28px; border: 1px solid #d1d5db; background: white; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .btn-remove { color: #ef4444; background: none; border: none; cursor: pointer; transition: color 0.2s; }
+        .btn-remove:hover { color: #dc2626; }
+        
+        .cart-footer { margin-top: 2rem; text-align: right; border-top: 2px solid #f3f4f6; padding-top: 1.5rem; }
+        .cart-total-label { color: #6b7280; font-size: 1.1rem; }
+        .cart-total-value { color: #111827; font-size: 2rem; font-weight: 700; margin: 0.5rem 0 1.5rem 0; }
+    </style>
+</head>
+<body>
+
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <button id="close-sidebar"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="user-profile">
+            <div class="avatar"><i class="fas fa-user"></i></div>
+            <div class="user-info">
+                <p>Olá, Músico</p>
+                <a href="#">Minha Conta</a>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" id="btn-sidebar-inicio"><i class="fas fa-home"></i> Início</a>
+            <a href="#"><i class="fas fa-heart"></i> Favoritos</a>
+            <a href="#"><i class="fas fa-history"></i> Pedidos</a>
+            <a href="#"><i class="fas fa-cog"></i> Configurações</a>
+            <a href="#" class="logout"><i class="fas fa-sign-out-alt"></i> Sair</a>
+        </nav>
+    </aside>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <button id="open-sidebar" class="icon-btn"><i class="fas fa-bars"></i></button>
+            
+            <a href="#" class="logo">Ritornello</a>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Busque seu instrumento...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="cart-container">
+                <button class="icon-btn" onclick="alternarTela(true)">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="sub-header">
+        <div class="container">
+            <ul class="breadcrumb">
+                <li><a href="#" id="btn-breadcrumb-home">Home</a></li>
+                <li><a href="#">Instrumentos</a></li>
+                <li id="breadcrumb-texto">Todos</li>
+            </ul>
+        </div>
+    </div>
+
+    <section class="categories container">
+        <button class="cat-btn active">Todos</button>
+        <button class="cat-btn">Cordas</button>
+        <button class="cat-btn">Sopro</button>
+        <button class="cat-btn">Percussão</button>
+        <button class="cat-btn">Teclas</button>
+        <button class="cat-btn">Áudio Pro</button>
+    </section>
+
+    <main id="vitrine-produtos" class="container products-grid">
+        
+        <article class="product-card" data-description="A Stratocaster Pro define o padrão de versatilidade e tocabilidade. Com corpo em Alder selecionado e braço em Maple com perfil 'Modern C', ela oferece conforto excepcional. Seus captadores V-Mod II Single-Coil entregam agudos cristalinos e graves definidos. A ponte tremolo de 2 pontos garante estabilidade na afinação, tornando-a perfeita para rock, blues e jazz.">
+            <div class="product-carousel">
+                <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+                <div class="carousel-images" onclick="abrirModal(this)" style="cursor: pointer;">
+                    <img src="imagens/strato.png"  alt="Guitarra Fender">
+                    <img src="https://images.unsplash.com/photo-1550291652-6ea9114a47b1?q=80&w=400&auto=format&fit=crop" class="active" alt="Detalhe Guitarra">
+                    <img src="https://images.unsplash.com/photo-1564186763535-ebb21ef5277f?q=80&w=400&auto=format&fit=crop" alt="Guitarra Corpo">
+                </div>
+                <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="product-info">
+                <span class="category-tag">Cordas</span>
+                <h3 onclick="abrirModal(this)" style="cursor: pointer;">Guitarra Stratocaster Pro</h3>
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="price">R$ 4.599,00</p>
+                <button class="add-cart-btn" onclick="adicionarProduto(this)">Adicionar ao Carrinho</button>
+            </div>
+        </article>
+
+        <article class="product-card" data-description="O Yamaha P-45 é o piano digital ideal para quem busca a sensação autêntica de um piano acústico em um design compacto. Equipado com o mecanismo GHS (Graded Hammer Standard), as teclas têm pesos diferentes, mais pesadas nos graves e leves nos agudos. A tecnologia de amostragem estéreo AWM recria o som rico de um piano de cauda de concerto.">
+            <div class="product-carousel">
+                <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+                <div class="carousel-images" onclick="abrirModal(this)" style="cursor: pointer;">
+                    <img src="imagens/p45.png" alt="Piano">
+                    <img src="https://images.unsplash.com/photo-1552422535-c45813c61732?q=80&w=400&auto=format&fit=crop" class="active"alt="Piano Teclas">
+                </div>
+                <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="product-info">
+                <span class="category-tag">Teclas</span>
+                <h3 onclick="abrirModal(this)" style="cursor: pointer;">Piano Digital Yamaha P-45</h3>
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="price">R$ 3.890,00</p>
+                <button class="add-cart-btn" onclick="adicionarProduto(this)">Adicionar ao Carrinho</button>
+            </div>
+        </article>
+
+        <article class="product-card" data-description="A Bateria Pearl Roadshow é completa e pronta para o palco. Construída com cascos de 9 camadas de Poplar (7mm), oferece um som encorpado e poderosa projeção. O kit inclui ferragens robustas com pernas duplas, banco, baquetas e um kit de pratos básico. É a escolha número 1 para estudantes sérios e bateristas intermediários.">
+            <div class="product-carousel">
+                <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+                <div class="carousel-images" onclick="abrirModal(this)" style="cursor: pointer;">
+                    <img src="https://images.unsplash.com/photo-1571327073757-71d13c24de30?q=80&w=400&auto=format&fit=crop" class="active" alt="Bateria">
+                    <img src="imagens/pearl.png" alt="Baquetas">
+                </div>
+                <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="product-info">
+                <span class="category-tag">Percussão</span>
+                <h3 onclick="abrirModal(this)" style="cursor: pointer;">Bateria Acústica Pearl</h3>
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                </div>
+                <p class="price">R$ 5.200,00</p>
+                <button class="add-cart-btn" onclick="adicionarProduto(this)">Adicionar ao Carrinho</button>
+            </div>
+        </article>
+        
+        <article class="product-card" data-description="O Saxofone Alto Jupiter JAS-500 é projetado para durabilidade e facilidade de emissão sonora. Feito em Latão Dourado com acabamento laqueado, possui chaves forjadas para maior resistência. Sua mecânica ergonômica facilita a execução de passagens rápidas, e a afinação precisa em Mi Bemol o torna perfeito para orquestras e bandas.">
+            <div class="product-carousel">
+                <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+                <div class="carousel-images" onclick="abrirModal(this)" style="cursor: pointer;">
+                    <img src="https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?q=80&w=400&auto=format&fit=crop" class="active" alt="Saxofone">
+                    <img src="imagens/jupiter.png" alt="Saxofone Detalhe">
+                </div>
+                <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="product-info">
+                <span class="category-tag">Sopro</span>
+                <h3 onclick="abrirModal(this)" style="cursor: pointer;">Saxofone Alto Jupiter</h3>
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="price">R$ 6.150,00</p>
+                <button class="add-cart-btn" onclick="adicionarProduto(this)">Adicionar ao Carrinho</button>
+            </div>
+        </article>
+
+    </main>
+
+    <div id="carrinho-tela" class="container hidden" style="display: none;">
+        <div class="cart-header-row">
+            <h2>Seu Carrinho de Compras</h2>
+            <button class="btn-back" onclick="alternarTela(false)">
+                &larr; Voltar para Loja
+            </button>
+        </div>
+        
+        <table class="tabela-carrinho">
+            <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th>Preço</th>
+                    <th>Qtd</th>
+                    <th>Total</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody id="itens-carrinho-body">
+                </tbody>
+        </table>
+
+        <div class="cart-footer">
+            <p class="cart-total-label">Total do Pedido:</p>
+            <div class="cart-total-value" id="total-carrinho">R$ 0,00</div>
+            <button class="add-cart-btn" style="max-width: 300px;">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <div class="pagination container">
+        <button disabled>&laquo;</button>
+        <button class="active">1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>&raquo;</button>
+    </div>
+
+    <div id="modal-produto" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="fecharModal()">&times;</button>
+            
+            <div class="modal-body">
+                <div class="modal-img-container">
+                    <img id="modal-img" src="" alt="Produto Detalhe">
+                </div>
+                
+                <div class="modal-info">
+                    <h2 id="modal-titulo">Nome do Produto</h2>
+                    <h3 id="modal-preco" class="modal-price">R$ 0,00</h3>
+                    <hr>
+                    <h4>Descrição Detalhada:</h4>
+                    <p id="modal-descricao" class="modal-desc-text">
+                        Texto da descrição...
+                    </p>
+                    <button class="add-cart-btn" onclick="adicionarDoModal()">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>Ritornello</h4>
+                <p>A harmonia perfeita para sua música.</p>
+                <div class="socials">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Links Úteis</h4>
+                <ul>
+                    <li><a href="#">Sobre Nós</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Trocas e Devoluções</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contato</h4>
+                <p><i class="fas fa-envelope"></i> contato@ritornello.com.br</p>
+                <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Ritornello Instrumentos Musicais. Projeto Acadêmico.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
